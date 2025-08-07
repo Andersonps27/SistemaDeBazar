@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Bazar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Sistema de Bazar</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <p class="lead">Gerencie doações de órgãos fiscalizadores para entidades filantrópicas.</p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-3 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-buildings fs-1 text-primary mb-3"></i>
+                        <h5 class="card-title">Órgãos Fiscalizadores</h5>
+                        <p class="card-text">Gerenciar órgãos que fazem doações</p>
+                        <a href="/orgaos-fiscalizadores" class="btn btn-primary">Acessar</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-heart fs-1 text-success mb-3"></i>
+                        <h5 class="card-title">Órgãos Donatários</h5>
+                        <p class="card-text">Entidades que recebem doações</p>
+                        <a href="/orgaos-donatarios" class="btn btn-success">Acessar</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-box fs-1 text-warning mb-3"></i>
+                        <h5 class="card-title">Categorias de Produtos</h5>
+                        <p class="card-text">Gerenciar categorias de produtos</p>
+                        <a href="/produtos" class="btn btn-warning">Acessar</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-collection fs-1 text-info mb-3"></i>
+                        <h5 class="card-title">Lotes</h5>
+                        <p class="card-text">Gerenciar lotes de doação</p>
+                        <a href="/lotes" class="btn btn-info">Acessar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Sobre o Sistema</h5>
+                        <p class="card-text">
+                            Este sistema permite o controle completo do processo de doação, desde o cadastro
+                            dos órgãos participantes até o gerenciamento dos lotes com suas categorias de produtos associadas.
+                        </p>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                Desenvolvido com Spring Boot, JDBC e Thymeleaf para a disciplina Desenvolvimento de Sistemas Web II - IFPE.
+                            </small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

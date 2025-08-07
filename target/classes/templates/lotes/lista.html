@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lotes - Sistema de Bazar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Sistema de Bazar</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Lotes de Doação</h2>
+            <a href="/lotes/novo" class="btn btn-success">Novo Lote</a>
+        </div>
+
+        <div th:if="${mensagem}" class="alert alert-success" th:text="${mensagem}"></div>
+
+        <!-- Filtros -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Filtros</h5>
+                <form method="get" action="/lotes">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="orgaoFiscalizadorId" class="form-label">Órgão Fiscalizador:</label>
+                            <select class="form-control" id="orgaoFiscalizadorId" name="orgaoFiscalizadorId" 
+                                    onchange="this.form.submit()">
+                                <option value="">Todos</option>
+                                <option th:each="orgao : ${orgaosFiscalizadores}" 
+                                        th:value="${orgao.id}" 
+                                        th:text="${orgao.nome}"
+                                        th:selected="${orgaoFiscalizadorId == orgao.id}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="orgaoDonatarioId" class="form-label">Órgão Donatário:</label>
+                            <select class="form-control" id="orgaoDonatarioId" name="orgaoDonatarioId" 
+                                    onchange="this.form.submit()">
+                                <option value="">Todos</option>
+                                <option th:each="orgao : ${orgaosDonatarios}" 
+                                        th:value="${orgao.id}" 
+                                        th:text="${orgao.nome}"
+                                        th:selected="${orgaoDonatarioId == orgao.id}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">&nbsp;</label>
+                            <div>
+                                <a href="/lotes" class="btn btn-secondary">Limpar Filtros</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Data Entrega</th>
+                        <th>Observação</th>
+                        <th>Órgão Fiscalizador</th>
+                        <th>Órgão Donatário</th>
+                        <th>Categorias de Produtos</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="lote : ${lotes}">
+                        <td th:text="${lote.id}"></td>
+                        <td th:text="${lote.dataEntrega}"></td>
+                        <td th:text="${lote.observacao}"></td>
+                        <td th:text="${lote.orgaoFiscalizador?.nome}"></td>
+                        <td th:text="${lote.orgaoDonatario?.nome}"></td>
+                        <td>
+                            <span th:if="${#lists.isEmpty(lote.produtos)}" class="text-muted">Nenhuma categoria</span>
+                            <div th:unless="${#lists.isEmpty(lote.produtos)}">
+                                <span th:each="produto, iterStat : ${lote.produtos}" 
+                                      th:text="${produto.nome} + (${iterStat.last} ? '' : ', ')"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <a th:href="@{'/lotes/' + ${lote.id}}" class="btn btn-sm btn-info">Detalhes</a>
+                            <a th:href="@{'/lotes/' + ${lote.id} + '/editar'}" 
+                               class="btn btn-sm btn-primary">Editar</a>
+                            <a th:href="@{'/lotes/' + ${lote.id} + '/excluir'}" 
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/" class="btn btn-secondary mt-3">Voltar ao Início</a>
+    </div>
+</body>
+</html>
